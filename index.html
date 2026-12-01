@@ -440,6 +440,7 @@
   .download-cta h2{ margin:16px auto 12px; max-width:20ch; }
   .download-cta p{ color:var(--muted); max-width:48ch; margin:0 auto 32px; font-size:15px; }
   .platform-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:18px; }
+  .platform-row [hidden]{ display:none; }
   .platform-row .btn{ padding:14px 26px; font-size:14px; }
   .fileinfo{ font-family:var(--mono); font-size:11.5px; color:var(--muted-dim); }
   .fileinfo a{ color:var(--muted); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
@@ -510,8 +511,8 @@
       <a href="#faq">FAQ</a>
       <a href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-" target="_blank" rel="noopener">GitHub</a>
     </nav>
-    <a class="btn btn-primary" href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-/releases/download/v1.0/TeleWire_1.0.0_x64-setup.exe" aria-label="Download TeleWire for Windows">
-      Download for Windows
+    <a class="btn btn-primary" href="#download">
+      Download
     </a>
   </div>
 </header>
@@ -529,8 +530,8 @@
           queueing, and downloads that survive an unexpected crash.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-/releases/download/v1.0/TeleWire_1.0.0_x64-setup.exe">
-            ↓ Download v1.0 (Windows)
+          <a class="btn btn-primary" href="#download">
+            ↓ Download TeleWire
           </a>
           <a class="btn btn-ghost" href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-" target="_blank" rel="noopener">
             View source
@@ -538,8 +539,7 @@
         </div>
         <div class="cta-sub">
           <span>Free &amp; open source (MIT)</span>
-          <a href="https://github.com/YaserZarifi/telewire/releases/download/v1.0/TeleWire_1.0.0_x64_en-US.msi">.msi installer</a>
-          <a href="https://github.com/YaserZarifi/telewire/releases/latest" target="_blank" rel="noopener">All releases</a>
+          <a href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-/releases" target="_blank" rel="noopener">All releases</a>
         </div>
       </div>
 
@@ -775,22 +775,16 @@
 
   <section style="padding-top: 0;">
     <div class="wrap">
-      <div class="download-cta reveal">
+      <div id="download" class="download-cta">
         <span class="eyebrow">Get TeleWire</span>
         <h2>Free. Open source. Nothing to pay for, ever.</h2>
         <p>Sign in with your phone number, exactly like the official app. TeleWire is not a bot. It only sees what your account can already see.</p>
         <div class="platform-row">
-          <a class="btn btn-primary" href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-/releases/download/v1.0/TeleWire_1.0.0_x64-setup.exe">
-            ↓ TeleWire_1.0.0_x64-setup.exe
-          </a>
-          <a class="btn btn-ghost" href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-/releases/download/v1.0/TeleWire_1.0.0_x64_en-US.msi">
-            .msi installer
-          </a>
-        </div>
-        <div class="fileinfo">
-          v1.0 · Windows x64 · 2.8 MB ·
-          <a href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-/releases/tag/v1.0" target="_blank" rel="noopener">release notes on GitHub</a>
-          · macOS &amp; Linux build from source today
+          <a class="btn btn-primary" href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-/releases/latest" data-release-page>Latest release on GitHub</a>
+          <a class="btn btn-ghost" data-release-asset="exe" hidden>Windows x64 (.exe)</a>
+          <a class="btn btn-ghost" data-release-asset="msi" hidden>Windows x64 (.msi)</a>
+          <a class="btn btn-ghost" data-release-asset="deb" hidden>Linux x86_64 (.deb)</a>
+          <a class="btn btn-ghost" data-release-asset="appimage" hidden>Linux x86_64 (AppImage)</a>
         </div>
       </div>
     </div>
@@ -805,7 +799,7 @@
       <div class="foot-links" aria-label="Footer Navigation">
         <a href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-" target="_blank" rel="noopener">GitHub</a>
         <a href="docs.html">Documentation</a>
-        <a href="https://github.com/YaserZarifi/telewire/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <a href="https://github.com/YaserZarifi/TeleDownloader-Telegram-Download-Manager-/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>
         <a href="https://www.linkedin.com/in/mohammad-yaser-zarifi/" target="_blank" rel="noopener">Yaser Zarifi</a>
       </div>
     </div>
@@ -835,5 +829,6 @@
   });
 </script>
 
+<script src="assets/releases.js" defer></script>
 </body>
 </html>
