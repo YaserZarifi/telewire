@@ -7,6 +7,8 @@
 <meta name="description" content="TeleWire is a free, open-source MTProto Telegram download manager. Pull your Telegram media to disk over parallel connections. No server, no bot, no relay.">
 <meta name="keywords" content="Telegram download manager, MTProto client, parallel download, open source Telegram tool, Yaser Zarifi, TeleWire, github open source, rust telegram client, fast telegram downloader">
 <meta name="author" content="Yaser Zarifi">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta name="theme-color" content="#07111f">
 
 <!-- God-Level SEO: Canonical Link (Prevents duplicate content penalties) -->
 <link rel="canonical" href="https://yaserzarifi.github.io/telewire/">
@@ -16,14 +18,14 @@
 <meta property="og:description" content="Pull your Telegram media to disk over several parallel connections. No server, no bot, no relay. Free, open source, MIT.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yaserzarifi.github.io/telewire/">
-<meta property="og:image" content="https://github.com/YaserZarifi/telewire/blob/main/assets/screenshot.png?raw=true">
-<meta property="og:image:alt" content="Screenshot of the TeleWire desktop application interface showing parallel download progress">
+<meta property="og:image" content="https://yaserzarifi.github.io/telewire/assets/banner.png">
+<meta property="og:image:alt" content="TeleWire Telegram download manager">
 
 <!-- God-Level SEO: Twitter Meta Tags -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TeleWire — Open Source Telegram Download Manager">
 <meta name="twitter:description" content="Pull your Telegram media to disk over several parallel connections. Free, open source, MIT.">
-<meta name="twitter:image" content="https://github.com/YaserZarifi/telewire/blob/main/assets/screenshot.png?raw=true">
+<meta name="twitter:image" content="https://yaserzarifi.github.io/telewire/assets/banner.png">
 
 <!-- God-Level AEO: JSON-LD Graph. Combines Software App info + FAQ structure for Answer Engines -->
 <script type="application/ld+json">
@@ -33,10 +35,10 @@
     {
       "@type": "SoftwareApplication",
       "name": "TeleWire",
-      "operatingSystem": "Windows, macOS, Linux",
+      "operatingSystem": "Windows, Linux",
       "applicationCategory": "UtilitiesApplication",
       "url": "https://yaserzarifi.github.io/telewire/",
-      "image": "https://github.com/YaserZarifi/telewire/blob/main/assets/screenshot.png?raw=true",
+      "image": "https://yaserzarifi.github.io/telewire/assets/banner.png",
       "description": "An open-source Telegram download manager that signs into your own Telegram account and pulls media straight to disk over several parallel connections. No server in between.",
       "offers": {
         "@type": "Offer",
@@ -445,6 +447,22 @@
   .fileinfo{ font-family:var(--mono); font-size:11.5px; color:var(--muted-dim); }
   .fileinfo a{ color:var(--muted); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
   .fileinfo a:hover{ color:var(--paper); }
+  .release-archive{ margin:30px auto 0; max-width:920px; text-align:left; }
+  .release-archive > summary{ cursor:pointer; color:var(--paper); font-size:14px; font-weight:600; padding:14px 0; }
+  .release-status{ color:var(--muted-dim); font-size:12px; min-height:1.5em; margin:0 0 12px; }
+  .release-list{ display:grid; gap:14px; }
+  .release-card{ border:1px solid var(--line); border-radius:8px; background:rgba(7,17,31,.58); padding:20px; }
+  .release-heading{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .release-heading h3{ font-size:16px; margin:0; }
+  .release-heading a{ color:var(--paper); text-decoration:none; }
+  .release-heading a:hover{ color:var(--teal); }
+  .release-date{ font:11px var(--mono); color:var(--muted-dim); }
+  .release-assets{ display:flex; flex-wrap:wrap; gap:9px; }
+  .release-assets a{ display:inline-flex; align-items:center; gap:6px; padding:8px 11px; border:1px solid var(--line); border-radius:6px; color:var(--teal); text-decoration:none; font-size:12px; }
+  .release-assets a:hover{ border-color:var(--teal); background:rgba(95,217,203,.07); }
+  .release-assets a small{ color:var(--muted-dim); font:10px var(--mono); }
+  .release-empty{ color:var(--muted); font-size:13px; margin:0; }
+  .brand-mark{ width:25px; height:25px; border-radius:6px; vertical-align:middle; }
 
   /* footer */
   footer{
@@ -503,7 +521,7 @@
 
 <header>
   <div class="nav wrap">
-    <a class="brand" href="#top" aria-label="TeleWire Home"><span class="dot"></span>TeleWire</a>
+    <a class="brand" href="#top" aria-label="TeleWire Home"><img class="brand-mark" src="assets/logo.png" alt=""> TeleWire</a>
     <nav class="nav-links" aria-label="Main Navigation">
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
@@ -702,14 +720,14 @@
         <ul class="checklist">
           <li>
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
-            <div>No analytics, no crash reporting, no phone-home
-              <span>The only network destination is Telegram's own servers. There is no update check and no error collector.</span>
+            <div>No analytics or crash reporting
+              <span>The app checks public GitHub release metadata for updates. It sends no Telegram credentials, files, or usage data to GitHub.</span>
             </div>
           </li>
           <li>
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
-            <div>The webview never makes a network request
-              <span>A strict Content-Security-Policy blocks all remote origins. Even the fonts are bundled locally.</span>
+            <div>Telegram traffic stays between you and Telegram
+              <span>The app downloads public release information from GitHub for its optional update prompt. Downloads and account traffic go directly between the app and Telegram.</span>
             </div>
           </li>
           <li>
@@ -786,6 +804,11 @@
           <a class="btn btn-ghost" data-release-asset="deb" hidden>Linux x86_64 (.deb)</a>
           <a class="btn btn-ghost" data-release-asset="appimage" hidden>Linux x86_64 (AppImage)</a>
         </div>
+        <p class="release-status" data-release-status role="status" aria-live="polite">Loading release downloads…</p>
+        <details class="release-archive">
+          <summary>Browse all releases and download by operating system</summary>
+          <div class="release-list" data-release-list></div>
+        </details>
       </div>
     </div>
   </section>
